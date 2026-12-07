@@ -19,9 +19,9 @@
     "x:weekly": "uv run x_reader.py weekly"
   },
   "dependencies": {
+    "@googleapis/gmail": "^22.1.0",
     "@sparticuz/chromium": "^131.0.0",
     "@supabase/supabase-js": "^2.117.3",
-    "googleapis": "^144.0.0",
     "next": "^14.2.5",
     "puppeteer-core": "^23.11.1",
     "react": "^18.3.1",

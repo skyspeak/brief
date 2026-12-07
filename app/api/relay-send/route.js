@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
 // EMAIL_RELAY_EXTRA_SECRETS: comma-separated, one per outside caller (e.g. the
-// Ten Themes Railway job), so each can be rotated without touching the others.
+// Ten Themes daily job), so each can be rotated without touching the others.
 function authorized(req) {
   const secrets = [
     process.env.EMAIL_RELAY_SECRET || process.env.CRON_SECRET,
