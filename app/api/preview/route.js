@@ -4,7 +4,6 @@
 import { buildDigest } from "@/lib/issue";
 import { getDigestWindowEmails } from "@/lib/digest";
 import { markdownToEmailHtml } from "@/lib/markdown";
-import { htmlToPdf } from "@/lib/pdf";
 import { isAuthorized } from "@/lib/auth";
 
 export const runtime = "nodejs";
@@ -26,6 +25,7 @@ export async function GET(req) {
     const html = markdownToEmailHtml(markdown, `${persona} preview`);
 
     if (url.searchParams.get("format") === "pdf") {
+      const { htmlToPdf } = await import("@/lib/pdf");
       const pdf = await htmlToPdf(html);
       return new Response(pdf, { headers: { "content-type": "application/pdf" } });
     }
